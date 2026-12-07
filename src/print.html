@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>~/semester · printable reflection · Breno Moraes</title>
+  <style>
+    body {
+      max-width: 70ch;
+      margin: 40px auto;
+      padding: 0 20px;
+      font: 17px/1.6 Georgia, "Times New Roman", serif;
+      color: #1f2328;
+      background: #fff;
+    }
+    h1, .title { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    .byline { color: #59636e; margin: 0 0 8px; }
+    .controls { margin-bottom: 32px; }
+    .controls a, .controls button { font: inherit; font-size: 16px; }
+    section { border-top: 1px solid #d1d9e0; padding-top: 24px; margin-top: 32px; }
+    .title { font-size: 18px; margin: 0 0 12px; }
+    .title .dim { font-weight: 400; color: #59636e; }
+    p, blockquote, .diff, .figs, .pair { margin: 0 0 1em; }
+    .pair p { margin: 0; }
+    .quote, blockquote { font-style: italic; }
+    blockquote { border-left: 3px solid #d1d9e0; padding-left: 12px; margin-left: 0; }
+    .dim, .caption { color: #59636e; }
+    .caption { font-size: 15px; }
+    .diff p { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; }
+    .del { color: #b3261e; }
+    .del::before { content: "- "; }
+    .add { color: #1a7f37; }
+    .add::before { content: "+ "; }
+    .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .ph { border: 1px dashed #8c959f; color: #59636e; padding: 1.2em; text-align: center; }
+    code { font-size: 15px; }
+    .next, .hint { display: none; } /* terminal-only navigation */
+    @media print {
+      body { margin: 0; font-size: 12pt; }
+      .controls { display: none; }
+      section { break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>~/semester</h1>
+    <p class="byline">A reflection on First-Year Writing · Breno Moraes · Fall 2026</p>
+    <p class="controls"><a href="index.html">← back to the terminal</a> · <button type="button" onclick="window.print()">Print / save as PDF</button></p>
+  </header>
+  <main id="doc"></main>
+
+  <script src="content.js"></script>
+  <script>
+    // Same writing as the terminal, in reading order, with the hidden readme last.
+    const doc = document.getElementById("doc");
+    doc.innerHTML = [...SECTIONS, "readme"]
+      .filter((key) => CONTENT[key])
+      .map((key) => `<section id="${key}">${CONTENT[key].replace(/\[\[([a-z_.]+)\]\]/g, "<code>$1</code>")}</section>`)
+      .join("");
+  </script>
+</body>
+</html>

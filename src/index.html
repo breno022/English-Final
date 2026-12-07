@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>~/semester · Breno Moraes</title>
+  <meta name="description" content="A final reflection on First-Year Writing, built as a terminal you explore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="terminal" id="terminal">
+    <header class="titlebar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="title">breno@semester: ~</span>
+      <a class="print-link" href="print.html">print</a>
+    </header>
+
+    <div class="screen">
+      <div id="output" aria-live="polite"></div>
+
+      <!-- Tap-friendly command buttons; only shown on screens narrower than 600px -->
+      <nav class="quick" id="quick" aria-label="Commands"></nav>
+
+      <div class="input-line hidden" id="input-line">
+        <span class="prompt">breno@semester:~$</span>
+        <!-- keep this on one line: whitespace inside .typed shows up on screen -->
+        <span class="typed"><span id="before"></span><span class="cursor" id="cursor"> </span><span id="after"></span><input id="input" type="text" aria-label="Type a command, then press Enter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></span>
+      </div>
+    </div>
+  </main>
+
+  <noscript>
+    <p class="noscript">This terminal needs JavaScript turned on.</p>
+  </noscript>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

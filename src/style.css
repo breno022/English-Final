@@ -1,0 +1,234 @@
+/* ~/semester: colors, font, window, cursor blink */
+
+:root {
+  --bg: #0d1117;      /* page + terminal */
+  --bar: #21262d;     /* window frame */
+  --border: #30363d;
+  --text: #c9d1d9;    /* the reflection itself */
+  --bright: #f0f6fc;  /* what the reader types */
+  --dim: #8b949e;     /* system messages, captions */
+  --green: #7ee787;   /* prompt, "added" diff lines */
+  --blue: #79c0ff;    /* clickable command names */
+  --amber: #f0b429;   /* section titles, quotations */
+  --red: #ff7b72;     /* errors, "removed" diff lines */
+  --purple: #d2a8ff;  /* the hidden readme.md */
+  --line: 1.6em;      /* one blank line */
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  padding: 5vh 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- window ---------- */
+
+.terminal {
+  max-width: 900px;
+  min-height: 90vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.titlebar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 12px;
+  background: var(--bar);
+  color: var(--dim);
+  user-select: none;
+}
+
+.dots { display: flex; gap: 8px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+
+#title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.print-link { justify-self: end; color: var(--dim); text-decoration: none; }
+.print-link:hover, .print-link:focus-visible { color: var(--text); text-decoration: underline; }
+
+.screen {
+  flex: 1;
+  padding: 16px 20px 20px;
+  cursor: text;
+}
+
+/* ---------- output ---------- */
+
+.block { margin-bottom: var(--line); scroll-margin-top: 16px; }
+.block.empty { margin-bottom: 0; }
+
+.echo { white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt { color: var(--green); }
+.typed-cmd { color: var(--bright); }
+
+.out {
+  margin-top: var(--line);
+  max-width: 76ch;            /* comfortable reading width (~75 chars) */
+  overflow-wrap: break-word;
+}
+.out > * { margin: 0; }
+.out > * + * { margin-top: var(--line); }   /* one blank line between pieces */
+
+.title { font-size: inherit; font-weight: 700; color: var(--amber); margin: 0; }
+.title .dim { font-weight: 400; }
+
+.dim, .caption, .next, .hint { color: var(--dim); }
+.err { color: var(--red); }
+
+.quote, blockquote { color: var(--amber); }
+blockquote { padding-left: 2ch; text-indent: -2ch; }
+blockquote::before { content: "> "; }
+
+/* diff lines for growth */
+.diff > * { margin: 0; padding-left: 2ch; text-indent: -2ch; }
+.del { color: var(--red); }
+.del::before { content: "- "; }
+.add { color: var(--green); }
+.add::before { content: "+ "; }
+
+/* images */
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.out img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
+.out > .figs + .caption, .out > img + .caption { margin-top: 0.4em; }
+.ph {                          /* dashed box standing in for a photo you haven't added yet */
+  border: 1px dashed var(--dim);
+  color: var(--dim);
+  padding: 1.2em 1em;
+  text-align: center;
+}
+
+/* a quote + its one-line note, kept together */
+.pair > * { margin: 0; }
+
+/* help's command table */
+.cmd-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 3ch;
+  padding-left: 2ch;
+}
+.out > .title + .cmd-list { margin-top: 0; }
+.cmd-list .cmd { justify-self: start; }
+
+/* ls output */
+.ls { display: flex; flex-wrap: wrap; gap: 0 2ch; }
+
+/* clickable command names */
+.cmd {
+  font: inherit;
+  line-height: inherit;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.cmd:hover { text-decoration: underline; }
+.cmd.file { color: var(--purple); }
+.cmd:focus-visible, .qbtn:focus-visible, .print-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.out a { color: var(--blue); }
+
+/* ---------- input line ---------- */
+
+.input-line { display: flex; gap: 1ch; align-items: flex-start; }
+.input-line.hidden { visibility: hidden; }
+
+.typed {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--bright);
+}
+
+/* The real <input> sits invisibly on top; the spans beside it draw the text and block cursor. */
+#input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  opacity: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font: inherit;
+  font-size: 16px;             /* 16px stops iOS from zooming in on focus */
+}
+
+.cursor {
+  background: var(--text);
+  color: var(--bg);
+  animation: blink 1s steps(1) infinite;
+}
+.input-line:not(.focused) .cursor {
+  animation: none;
+  background: transparent;
+  color: var(--bright);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+@keyframes blink {
+  50% { background: transparent; color: var(--bright); }
+}
+
+/* ---------- mobile ---------- */
+
+.quick { display: none; }
+
+.qbtn {
+  font: inherit;
+  color: var(--blue);
+  background: var(--bar);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+@media (max-width: 599px) {
+  body { padding: 8px; }
+  .terminal { min-height: calc(100vh - 16px); }
+  .screen { padding: 12px 14px 16px; }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .cmd-list { grid-template-columns: 1fr; }
+  .cmd-list > span { padding-left: 2ch; margin-bottom: 0.4em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+
+.noscript { max-width: 900px; margin: 16px auto; color: var(--dim); }
