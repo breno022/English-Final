@@ -35,6 +35,10 @@ const BOOT = [
   `New here? Type [[help]] and press Enter.`,
 ];
 
+// Printed once, right after the reader has opened every section in SECTIONS
+// (skipped if they already found ls or the readme on their own).
+const ALL_READ_HINT = `You've read every section in help... but not every file. psst, real terminals have an [[ls]] command.`;
+
 const CONTENT = {
 
 // ─────────────────────────────────────────────────────────────

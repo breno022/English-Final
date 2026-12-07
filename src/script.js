@@ -30,6 +30,10 @@
   const scrollBehavior = reduceMotion ? "auto" : "smooth";
   let busy = true; // true while the boot screen is printing
 
+  // For the "you've read everything, try ls" hint.
+  const seen = new Set();
+  let lsHintDone = false; // true once the hint is shown, or the reader found ls/readme alone
+
   // ---------- helpers ----------
 
   const escapeHTML = (s) =>
@@ -143,6 +147,13 @@
       if (cmd !== "help") path = cmd === "readme" ? "~/readme.md" : `~/${cmd}`;
     } else {
       html = notFoundHTML(typed, cmd);
+    }
+
+    if (cmd === "ls" || cmd === "readme") lsHintDone = true;
+    if (SECTIONS.includes(cmd)) seen.add(cmd);
+    if (!lsHintDone && seen.size === SECTIONS.length) {
+      html += `<p class="hint">${render(ALL_READ_HINT)}</p>`;
+      lsHintDone = true;
     }
 
     const out = document.createElement("div");
