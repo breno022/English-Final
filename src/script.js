@@ -257,12 +257,18 @@
   async function boot() {
     const block = document.createElement("div");
     block.className = "block boot";
-    output.appendChild(block);
-    for (const line of BOOT) {
+    // Lay out every line invisibly first so the window starts at its final size.
+    const lines = BOOT.map((line) => {
       const div = document.createElement("div");
+      div.className = "pending";
       div.innerHTML = line ? render(line) : "&nbsp;";
       block.appendChild(div);
-      if (line) await pause(400);
+      return div;
+    });
+    output.appendChild(block);
+    for (const [i, div] of lines.entries()) {
+      div.classList.remove("pending");
+      if (BOOT[i]) await pause(400);
     }
     busy = false;
     inputLine.classList.remove("hidden");

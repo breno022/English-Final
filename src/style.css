@@ -34,8 +34,7 @@ body {
 
 .terminal {
   max-width: 900px;
-  min-height: 90vh;
-  margin: 0 auto;
+  margin: 0 auto;             /* height grows with the text */
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
@@ -66,9 +65,12 @@ body {
 
 .screen {
   flex: 1;
-  padding: 16px 20px 20px;
+  padding: 16px 20px calc(var(--line) * 2 + 16px);   /* ~2 empty lines below the prompt */
   cursor: text;
 }
+
+/* boot lines are laid out up front, then revealed one at a time, so the window doesn't resize */
+.boot > .pending { visibility: hidden; }
 
 /* ---------- output ---------- */
 
@@ -220,8 +222,7 @@ blockquote::before { content: "> "; }
 
 @media (max-width: 599px) {
   body { padding: 8px; }
-  .terminal { min-height: calc(100vh - 16px); }
-  .screen { padding: 12px 14px 16px; }
+  .screen { padding: 12px 14px calc(var(--line) * 2 + 12px); }
   .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .cmd-list { grid-template-columns: 1fr; }
   .cmd-list > span { padding-left: 2ch; margin-bottom: 0.4em; }
