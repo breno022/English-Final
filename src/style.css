@@ -110,10 +110,17 @@ blockquote::before { content: "> "; }
 /* images */
 .figs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));   /* 2 per row, 1 on phones */
+  gap: 16px 12px;
+  align-items: start;
 }
+.figs figure { margin: 0; }
+.figs figcaption { color: var(--dim); margin-top: 0.3em; }
 .out img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
+
+/* numbered lists */
+.out ol { padding-left: 4ch; }
+.out li + li { margin-top: 0.3em; }
 .out > .figs + .caption, .out > img + .caption { margin-top: 0.4em; }
 .ph {                          /* dashed box standing in for a photo you haven't added yet */
   border: 1px dashed var(--dim);

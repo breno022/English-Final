@@ -35,7 +35,9 @@
     .del::before { content: "- "; }
     .add { color: #1a7f37; }
     .add::before { content: "+ "; }
-    .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 12px; align-items: start; }
+    .figs figure { margin: 0; }
+    .figs figcaption { color: #59636e; font-size: 15px; margin-top: 4px; }
     img { max-width: 100%; height: auto; display: block; }
     .ph { border: 1px dashed #8c959f; color: #59636e; padding: 1.2em; text-align: center; }
     code { font-size: 15px; }
@@ -63,6 +65,7 @@
       .filter((key) => CONTENT[key])
       .map((key) => `<section id="${key}">${CONTENT[key].replace(/\[\[([a-z_.]+)\]\]/g, "<code>$1</code>")}</section>`)
       .join("");
+    placeholdMissingPhotos(doc);
   </script>
 </body>
 </html>

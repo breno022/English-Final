@@ -162,6 +162,7 @@
     const out = document.createElement("div");
     out.className = "out";
     out.innerHTML = html;
+    placeholdMissingPhotos(out);
     block.appendChild(out);
     setPath(path);
     reveal(block);
