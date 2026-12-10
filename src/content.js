@@ -113,7 +113,7 @@ about: `
 <p>This is my reflection for First-Year Writing; I decided to follow what this class has taught me the most: that not every English assignment must be an essay, so I've decided to go with a terminal.</p>
 <p>When I found out the final could be anything, I wanted to make something that connected to my major. I'm a CS student, and I spend a lot of my time staring at screens like this one, so it felt right to reflect on a writing class using the tool I know best.</p>
 <p>Writing and coding are different, but they have more in common than I expected. Both are iterative: you write a draft, it breaks, you fix it, you try again. Nobody gets it right on the first run. And both reward clarity over cleverness. A clever line of code that no one else can read is a bad line of code, and I think the same goes for a sentence.</p>
-<p class="quote">"Creativity and innovation are not the issues here. Delving, tunneling, staring, saying are the elements necessary and sufficient. They have nothing to do with recombination--that's not where language comes from--and nothing to do with rules. They are neither a syntax, nor a "way with words." They are a reaching in and a tugging out." <span class="dim">— William Pierce</span></p>
+<p class="quote">"Creativity and innovation are not the issues here. Delving, tunneling, staring, saying are the elements necessary and sufficient. They have nothing to do with recombination--that's not where language comes from--and nothing to do with rules. They are neither a syntax, nor a "way with words." They are a reaching in and a tugging out." <span class="dim">- William Pierce</span></p>
 <p>Pierce says those are the only things writing really needs. I built this so you'd have to do a little of that yourself. Nothing here scrolls by on its own, you’ll have to type, dig, and go looking. It's the closest thing I could make to how this semester actually felt, less like following instructions and more like poking around until something showed up.</p>
 <p class="next">Next: try [[dear_data]]</p>
 `,
@@ -137,12 +137,12 @@ dear_data: `
   ${photo("dear-data-3-front.jpg", "card 3 front: questions asked", "Front of my Dear Data card on questions asked: 30 people in the room, 8 questions")}
   ${photo("dear-data-3-back.jpg", "card 3 back, with the key", "Back of the questions-asked card, with the hand-drawn key")}
 </div>
-<blockquote>"Observing is different from collecting." <span class="dim">— from my Dear Data reflection</span></blockquote>
+<blockquote>"Observing is different from collecting." <span class="dim">- from my Dear Data reflection</span></blockquote>
 <p>What the cards couldn't show was the connection between what I tracked and what came out of it. I could count who picked flying, but not why. I could count eight questions, but not what the other people in the room were thinking while they stayed quiet. The data gave me the pattern. Figuring out the why was on me, and that's where the actual thinking happened.</p>
 <p>That turned out to be the real work. Every pattern had a story behind it that no tally could hold: how people were raised, what their classes train them to do, habits they carry from old classrooms into new ones. I could only make educated guesses about those stories, but guessing made me look harder at the people around me, and at myself. Some of what I was counting was me.</p>
 <p>Marilyn vos Savant says knowledge comes from studying and wisdom comes from observing. Counting gave me knowledge. Asking why is the part that felt closer to wisdom. It also means I don't fully trust a chart that "tells it like it is" anymore. Every chart is somebody's choice about what to notice and what to leave out.</p>
 <p>Looking back, Dear Data was the first time this class flipped how I write. I usually start with a thesis and go find evidence for it. Here I observed first and the meaning showed up later. That's pretty much McCann's "write toward what you want to know," and it's part of why this reflection is something you dig through instead of read top to bottom.</p>
-<p class="quote">"Don't write what you know, write toward what you want to know." <span class="dim">— Colum McCann</span></p>
+<p class="quote">"Don't write what you know, write toward what you want to know." <span class="dim">- Colum McCann</span></p>
 <p class="next">Next: try [[artist_book]]</p>
 `,
 
@@ -150,7 +150,7 @@ dear_data: `
 artist_book: `
 <h2 class="title">ARTIST BOOK <span class="dim">· what it means to be human, through football + music</span></h2>
 <p>This is the piece I'm proudest of, which is kind of funny, because going in I wouldn't have called myself an artist at all. I'm way more comfortable with code and numbers than with markers and cardstock.</p>
-<p>The book is shaped like a football matchday program. Every page is one moment of a match, from the hope before kick-off to the final whistle, and each moment is paired with a song that carries the same feeling. The idea behind it: being human means needing to feel our biggest emotions together, and football is where I feel that most.</p>
+<p>The book is shaped like a football matchday program. Every page is one moment of a match, from the hope before kick-off to the final whistle, and each moment is paired with a song that carries the same feeling. The idea behind it is that being human means needing to feel our biggest emotions together, and football is where I feel that most.</p>
 <p>Why football and music? Football is what connected me to my dad growing up, when he'd be away for long stretches traveling for work. Now that I live abroad, it's what keeps me connected to home. Music is the other half. It gets me through tough days, and it also gets me hyped when I need to. Putting the two together was the most honest answer I had to "what does it mean to be human."</p>
 <div class="figs">
   ${photo("artist-book-cover.jpg", "cover", "The cover of my artist's book, designed like a football matchday program")}
@@ -160,7 +160,7 @@ artist_book: `
 </div>
 <p>The biggest risk was making it personal instead of safe. The Conceding page is about Brazil losing 7-1 to Germany in 2014. I covered the scoreboard, because what I remember isn't the score, it's the silence in the room. I kept the Portuguese lyrics and wrote my own translations. I left the Halftime page almost empty, which felt like not doing enough, but loneliness is the absence of other people, so the emptiness was the point. And I only had three borrowed sheets of paper, so everything got sketched in pencil first. No undo button.</p>
 <p>A lot of it didn't go to plan. I wanted a ticket in an envelope on the back cover with a QR code to a playlist of every song, and I ran out of time. I swapped songs on the Pre-game, Conceding and Post-match pages over and over. Every swap felt like failing at the time. Looking back, those were the drafts that showed me what the book was actually about. It's the same iterative loop as writing or coding, just with way higher stakes per page.</p>
-<blockquote>"Failure is what makes us need each other, and being continuous with each other is what makes failure survivable." <span class="dim">— from my artist's book reflection</span></blockquote>
+<blockquote>"Failure is what makes us need each other, and being continuous with each other is what makes failure survivable." <span class="dim">- from my artist's book reflection</span></blockquote>
 <p>That's what the book taught me. Nobody gets through ninety minutes without conceding something. But you're never conceding alone.</p>
 <p>My favorite page is the last one: a guy holding up a scarf with a tiny drawing from every page of the book on it. It's the whole match in one image. No page stands alone, the same way none of us does.</p>
 <p>The playlist never made it onto the back cover, so it lives here instead. Type [[playlist]] to hear every song from the book.</p>
@@ -196,10 +196,10 @@ growth: `
   <p class="del">an English assignment = an essay</p>
   <p class="add">an English assignment = whatever form says it best</p>
 </div>
-<p>In September, writing meant picking a thesis, building an outline around it, and hunting for evidence that agreed with me. Now I treat a thesis more like a hypothesis. I step back and ask what else it could imply, and I look for other ways to check it, like actually observing instead of just collecting quotes that already agree. Dear Data is where that started: I counted first and the meaning showed up later.</p>
+<p>In September, writing meant picking a thesis, building an outline around it, and hunting for evidence that agreed with me. Now I treat a thesis more like a hypothesis. I step back and ask what else it could imply, and I look for other ways to check it, like actually observing instead of just collecting quotes that already agree. Dear Data is where that started, as I counted first and the meaning showed up later.</p>
 <p>The habits changed too. In September, an earthquake couldn't have gotten me up for an 8 a.m. class. Now I actually have the willpower to get out of bed and show up. The bigger change is that I'm more social. I used to stay quiet in class and stick to people I already knew. But a discussion-based class doesn't really let you hide, and once Dear Data turned my own silence into a number, it was hard to keep ignoring it. Talking to people I don't know used to feel like a risk. By the end of the semester it started to feel like the point.</p>
 <p>I also came in believing two things I don't anymore. One: that an English assignment means an essay. This reflection is a terminal, my artist's book was a matchday program, and Dear Data was postcards. Two: that data "tells it like it is." Every chart is somebody's choices, and so is every essay.</p>
-<p class="quote">"Don't write what you know, write toward what you want to know."<br><span class="dim">— Colum McCann</span></p>
+<p class="quote">"Don't write what you know, write toward what you want to know."<br><span class="dim">- Colum McCann</span></p>
 <p>Looking back, I did this more than I realized, mostly without planning to. Dear Data started with questions and no conclusion. In the artist's book, I kept swapping songs until each page told me what it was actually about, and the book's argument came at the end, not the start. Even this site started as an idea for a format before I knew what I'd say in it. Figuring that out is what this whole reflection is.</p>
 <p class="next">Next: try [[regrets]]</p>
 `,
@@ -207,11 +207,11 @@ growth: `
 // ─────────────────────────────────────────────────────────────
 regrets: `
 <h2 class="title">REGRETS <span class="dim">· what I'd do differently</span></h2>
-<p>Honestly, I don't think I phoned in any assignment this semester. I gave each one my best. My regret is less about effort and more about timing: I left almost everything for the day before. The work still got done, but it got done under pressure, and pressure cuts things. The clearest example is the artist's book. I planned a ticket in an envelope on the back cover with a QR code to a playlist of every song, and I ran out of time. If I had started earlier, it would be in the book instead of on this website.</p>
-<p>The other thing I'd change is how I came to discussion. This class runs on conversation, and the best way to join one is to bring something to it. I should've brought more quotes to class: lines I'd marked in the reading, ready to throw into the discussion. Showing up with something in hand makes it a lot easier to speak, and a lot harder to stay quiet.</p>
+<p>Honestly, I don't think I phoned in any assignment this semester. I gave each one my best. My regret is less about effort and more about timing, since I bascially procrastinated everything and would have to do it the day before. The work still got done, but it got done under pressure, and pressure cuts things. The clearest example is the artist's book. I planned a ticket in an envelope on the back cover with a QR code to a playlist of every song, and I ran out of time. If I had started earlier, it would be in the book instead of on this website.</p>
+<p>The other thing I'd change is how I came to discussion. This class runs on conversation, and the best way to join one is to bring something to it. I should've brought more quotes to class. Lines I'd marked in the reading, ready to throw into the discussion. Showing up with something in hand makes it a lot easier to speak, and a lot harder to stay quiet.</p>
 <p>If I could tell day-one me one thing, it would be simple:</p>
 <blockquote class="tight">actually show up.</blockquote>
-<p>Not just physically at 8 a.m., although that too. Show up ready: with the reading done, with a quote to share, and with the work started before the night before.</p>
+<p>Not just physically at 8 a.m., although that too. Show up ready; with a quote to share and with the work started before the night before.</p>
 <p class="next">Next: try [[future]]</p>
 `,
 
@@ -228,23 +228,23 @@ future: `
 quotes: `
 <h2 class="title">QUOTES <span class="dim">· lines that stuck with me</span></h2>
 <div class="pair">
-  <blockquote>"The 'humanism' of the banking approach masks the effort to turn women and men into automatons." <span class="dim">— Paulo Freire, "The Banking Concept of Education"</span></blockquote>
+  <blockquote>"The 'humanism' of the banking approach masks the effort to turn women and men into automatons." <span class="dim">- Paulo Freire, "The Banking Concept of Education"</span></blockquote>
   <p>This one hit close to home. I grew up in a school system built around memorizing for the ENEM, and it felt rigorous at the time. Freire made me see what it was also training me to do: absorb answers instead of questioning them.</p>
 </div>
 <div class="pair">
-  <blockquote>"No one can be authentically human while he prevents others from being so." <span class="dim">— Paulo Freire, "The Banking Concept of Education"</span></blockquote>
+  <blockquote>"No one can be authentically human while he prevents others from being so." <span class="dim">- Paulo Freire, "The Banking Concept of Education"</span></blockquote>
   <p>This is basically the argument of my artist's book. My joy at a goal only feels real because the people around me feel it too. Being human isn't something you can do alone.</p>
 </div>
 <div class="pair">
-  <blockquote>"Many brilliant people think they're not." <span class="dim">— Sir Ken Robinson, "Changing Education Paradigms"</span></blockquote>
+  <blockquote>"Many brilliant people think they're not." <span class="dim">- Sir Ken Robinson, "Changing Education Paradigms"</span></blockquote>
   <p>Before the artist's book, I wouldn't have called myself an artist at all. I'm a code-and-numbers person. This line is a reminder that the labels school gives you, or that you give yourself, aren't the full picture.</p>
 </div>
 <div class="pair">
-  <blockquote>"Reality has a blunt force that is too brutal to put into words." <span class="dim">— David Means, "The Depletion Prompts"</span></blockquote>
+  <blockquote>"Reality has a blunt force that is too brutal to put into words." <span class="dim">- David Means, "The Depletion Prompts"</span></blockquote>
   <p>That's the Conceding page. When Brazil lost 7-1, nobody had words for it, so I covered the scoreboard and let the page stay quiet. Sometimes the most honest thing writing can do is admit where words run out.</p>
 </div>
 <div class="pair">
-  <blockquote>"Suffering is the story we tell ourselves of our pain." <span class="dim">— Eula Biss, "The Pain Scale"</span></blockquote>
+  <blockquote>"Suffering is the story we tell ourselves of our pain." <span class="dim">- Eula Biss, "The Pain Scale"</span></blockquote>
   <p>A number can measure pain, but it can't tell its story. That's the lesson of Dear Data too: the data gave me the pattern, but the meaning came from the story I built around it.</p>
 </div>
 <p class="next">Back to [[help]]</p>
