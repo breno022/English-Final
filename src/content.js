@@ -124,16 +124,16 @@ dear_data: `
 <p>When Ellen first explained Dear Data, I thought it was a basic data assignment. Pick some questions, count, draw. I'm used to data that "tells it like it is": put the numbers in a spreadsheet and a program spits out a bar chart in seconds. Drawing everything by hand meant I had to decide what each mark meant, and that changed the whole thing.</p>
 <p>I made three cards:</p>
 <ol class="tight">
-  <li>Fly or breathe underwater? Every girl in the class picked flying. Every boy picked breathing underwater.</li>
   <li>What people take notes on: my econ classes were full of notebooks and iPads, my CS class ran almost entirely on laptops.</li>
+  <li>Fly or breathe underwater? Every girl in the class picked flying. Every boy picked breathing underwater.</li>
   <li>Questions asked: 30 people in the room, 8 questions.</li>
 </ol>
 <!-- One row per card: front on the left, back (with the key) on the right. -->
 <div class="figs">
-  ${photo("dear-data-1-front.jpg", "card 1 front: fly or breathe underwater?", "Front of my Dear Data card on whether classmates would rather fly or breathe underwater")}
-  ${photo("dear-data-1-back.jpg", "card 1 back, with the key", "Back of the fly-or-breathe-underwater card, with the hand-drawn key")}
-  ${photo("dear-data-2-front.jpg", "card 2 front: what people take notes on", "Front of my Dear Data card on what people take notes on in my econ and CS classes")}
-  ${photo("dear-data-2-back.jpg", "card 2 back, with the key", "Back of the note-taking card, with the hand-drawn key")}
+  ${photo("dear-data-1-front.jpg", "card 1 front: what people take notes on", "Front of my Dear Data card on what people take notes on in my econ and CS classes")}
+  ${photo("dear-data-1-back.jpg", "card 1 back, with the key", "Back of the note-taking card, with the hand-drawn key")}
+  ${photo("dear-data-2-front.jpg", "card 2 front: fly or breathe underwater?", "Front of my Dear Data card on whether classmates would rather fly or breathe underwater")}
+  ${photo("dear-data-2-back.jpg", "card 2 back, with the key", "Back of the fly-or-breathe-underwater card, with the hand-drawn key")}
   ${photo("dear-data-3-front.jpg", "card 3 front: questions asked", "Front of my Dear Data card on questions asked: 30 people in the room, 8 questions")}
   ${photo("dear-data-3-back.jpg", "card 3 back, with the key", "Back of the questions-asked card, with the hand-drawn key")}
 </div>
@@ -255,9 +255,11 @@ quotes: `
 readme: `
 <h2 class="title">README.md <span class="dim">· the reflection on the reflection</span></h2>
 <p>You found it. This is the reflection on the reflection.</p>
-<p>[ Why I chose this structure: a terminal you dig through instead of an essay you scroll. ]</p>
-<p>[ What building it taught me about how I think and write. ]</p>
-<p>[ Write this section last. ]</p>
+<p>Why a terminal? I could have written an essay, and I've written plenty of those. But a terminal does something an essay can't: it doesn't say anything until you ask. You have to type a command to get an answer. That's Freire's banking model flipped around. Nothing here gets deposited into you. If you've made it to this file, it's because you kept asking.</p>
+<p>Splitting the reflection into commands was harder than writing one essay. An essay lets you hide the structure inside transitions. Here every section had to stand on its own, and I had to decide what counted as a section, what order to suggest, and what to hide. It felt a lot like Dear Data, where I had to decide what every mark on the card meant. Every design choice was also a choice about what mattered.</p>
+<p>While I was building it, I noticed something I hadn't planned. Every project this semester ended up being about the same few things: observing before deciding, asking questions instead of absorbing answers, and the fact that we feel the biggest things together. Dear Data, the artist's book, and this site are three different forms making the same argument. I didn't see that until I put them side by side.</p>
+<p>I also learned something about myself. My comfort zone is structure, such as systems or code, a clear frame. That's why this reflection is a terminal. But the parts I'm proudest of didn't come from the structure, they came rather from personal things, such as watching football with my dad, the silence after the 7-1, admitting I was one of the quiet ones. The frame is what got me started. The personal stuff is what made it worth reading.</p>
+<p>If I did this again, I'd start earlier. You've heard that one already.</p>
 <p class="next">Thanks for digging. Type [[help]] to see everything else.</p>
 `,
 
