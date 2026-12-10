@@ -88,6 +88,7 @@ body {
 }
 .out > * { margin: 0; }
 .out > * + * { margin-top: var(--line); }   /* one blank line between pieces */
+.out > .tight { margin-top: 0; }            /* sits right under the line above it */
 
 .title { font-size: inherit; font-weight: 700; color: var(--amber); margin: 0; }
 .title .dim { font-weight: 400; }
@@ -136,6 +137,16 @@ blockquote::before { content: "> "; }
 
 /* ls output */
 .ls { display: flex; flex-wrap: wrap; gap: 0 2ch; }
+
+/* playlist: page | song by artist | link, one line per page */
+.tracks {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  column-gap: 3ch;
+  padding-left: 2ch;
+}
+.track { display: contents; }
+.track-page { color: var(--dim); }
 
 /* clickable command names */
 .cmd {
@@ -226,6 +237,11 @@ blockquote::before { content: "> "; }
   .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .cmd-list { grid-template-columns: 1fr; }
   .cmd-list > span { padding-left: 2ch; margin-bottom: 0.4em; }
+  .tracks { display: block; }
+  .track { display: flex; flex-wrap: wrap; column-gap: 2ch; margin-bottom: 0.4em; }
+  .track-page { flex: 1; }
+  .track-link { order: 2; white-space: nowrap; }
+  .track-song { order: 3; flex-basis: 100%; padding-left: 2ch; }
 }
 
 @media (prefers-reduced-motion: reduce) {

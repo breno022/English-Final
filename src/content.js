@@ -23,21 +23,44 @@
 // If you use a backtick ( ` ) inside your writing, put a backslash before it:  \`
 
 // The sections, in suggested reading order. `ls` and print.html use this list.
-const SECTIONS = ["about", "dear_data", "artist_book", "growth", "regrets", "future", "quotes"];
+const SECTIONS = ["about", "dear_data", "artist_book", "playlist", "growth", "regrets", "future", "quotes"];
 
 // Boot screen: one line every ~0.4s. An empty string is a blank line.
 const BOOT = [
   `<span class="dim">Loading semester........................ done.</span>`,
-  `<span class="dim">Last login: Mon Sep 8 08:00:00 on first-year-writing</span>`,
+  `<span class="dim">Last login: Fri Sep 11 08:00:00 on ENGW1111</span>`,
   ``,
   `Welcome to <span class="quote">~/semester</span>.`,
-  `This is my final reflection. Type commands to explore it.`,
+  `Type commands to explore.`,
   `New here? Type [[help]] and press Enter.`,
 ];
 
 // Printed once, right after the reader has opened every section in SECTIONS
 // (skipped if they already found ls or the readme on their own).
 const ALL_READ_HINT = `You've read every section in help... but not every file. psst, real terminals have an [[ls]] command.`;
+
+// The playlist from "Ninety Minutes", one entry per page in match order.
+// Paste each song's link between the quotes after url: (Spotify, YouTube, etc.).
+// While url is empty, the line shows a dim [ link ] instead.
+const PLAYLIST = [
+  { page: "Pre-game",             song: "Tempos Modernos",     artist: "Lulu Santos",    url: "https://www.youtube.com/watch?v=MVYZayhlLJ8" },
+  { page: "Anthem",               song: "São Paulo FC anthem", artist: "",               url: "https://www.youtube.com/watch?v=CI2Nz_3gSNI" },
+  { page: "Conceding",            song: "Everybody Hurts",     artist: "R.E.M.",         url: "https://www.youtube.com/watch?v=5rOiW_xY-kc" },
+  { page: "Halftime",             song: "Marvins Room",        artist: "Drake",          url: "https://www.youtube.com/watch?v=JDb3ZZD4bA0" },
+  { page: "Equalizer",            song: "[ song ]",            artist: "[ artist ]",     url: "" },
+  { page: "Full Time",            song: "Não Desista Agora",   artist: "Filipe Ret",     url: "https://www.youtube.com/watch?v=h1IEZ4XR_NY" },
+  { page: "Post-match Interview", song: "Mortal Man",          artist: "Kendrick Lamar", url: "https://www.youtube.com/watch?v=axwpgn3GRMs" },
+];
+
+// One playlist line: page name, song by artist, link (opens in a new tab).
+const trackRow = ({ page, song, artist, url }) => `
+  <div class="track">
+    <span class="track-page">${page}</span>
+    <span class="track-song">${song}${artist ? ` <span class="dim">by</span> ${artist}` : ""}</span>
+    <span class="track-link">${url
+      ? `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Listen to ${song} (opens in a new tab)">listen ↗</a>`
+      : `<span class="dim">[ link ]</span>`}</span>
+  </div>`;
 
 const CONTENT = {
 
@@ -48,7 +71,8 @@ help: `
   [[about]]       <span>what this project is, and why it's a terminal</span>
   [[dear_data]]   <span>the piece I'm proudest of</span>
   [[artist_book]] <span>what it means to be human, through football + music</span>
-  [[growth]]      <span>September vs. December</span>
+  [[playlist]]    <span>the songs from my artist's book</span>
+  [[growth]]    <span>September vs. December</span>
   [[regrets]]     <span>what I wish I had done differently</span>
   [[future]]      <span>what I'm taking with me</span>
   [[quotes]]      <span>favorite lines from the semester</span>
@@ -98,6 +122,16 @@ artist_book: `
 <blockquote>"[ an excerpt from my plan or progress report ]"</blockquote>
 <p>[ The process, from plan to final book: what changed along the way. ]</p>
 <p>[ What I'd change if I made it again. ]</p>
+<p class="next">Next: try [[growth]]</p>
+`,
+
+// ─────────────────────────────────────────────────────────────
+// Built from PLAYLIST above; edit the songs and links there.
+playlist: `
+<h2 class="title">PLAYLIST <span class="dim">· Ninety Minutes</span></h2>
+<p class="dim tight">The QR code that never made it onto the back cover.</p>
+<div class="tracks">${PLAYLIST.map(trackRow).join("")}
+</div>
 <p class="next">Next: try [[growth]]</p>
 `,
 
