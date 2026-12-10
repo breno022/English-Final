@@ -6,7 +6,6 @@
 
   const PROMPT = "breno@semester:~$";
   const BUILTINS = ["help", "ls", "clear", "print"];
-  const KNOWN = [...BUILTINS, ...SECTIONS, "readme"];
 
   // Things people coming from real terminals might type.
   const ALIASES = {
@@ -30,9 +29,11 @@
   const scrollBehavior = reduceMotion ? "auto" : "smooth";
   let busy = true; // true while the boot screen is printing
 
-  // For the "you've read everything, try ls" hint.
+  // The hidden readme.md stays locked (not in ls, "command not found" if typed)
+  // until the reader has opened every section in SECTIONS.
   const seen = new Set();
-  let lsHintDone = false; // true once the hint is shown, or the reader found ls/readme alone
+  const readmeUnlocked = () => seen.size === SECTIONS.length;
+  const knownCommands = () => [...BUILTINS, ...SECTIONS, ...(readmeUnlocked() ? ["readme"] : [])];
 
   // ---------- helpers ----------
 
@@ -74,15 +75,16 @@
 
   // Closest real command for a typo, or null if nothing is close.
   function suggest(cmd) {
+    const known = knownCommands();
     const flat = cmd.replace(/[\s-]+/g, "_"); // "dear data" -> "dear_data"
-    if (KNOWN.includes(flat)) return flat;
+    if (known.includes(flat)) return flat;
     if (flat.length >= 3) {
-      const prefix = KNOWN.find((name) => name.startsWith(flat)); // "artist" -> "artist_book"
+      const prefix = known.find((name) => name.startsWith(flat)); // "artist" -> "artist_book"
       if (prefix) return prefix;
     }
     let best = null;
     let bestDist = Infinity;
-    for (const name of KNOWN) {
+    for (const name of known) {
       const d = distance(flat, name);
       if (d < bestDist) { best = name; bestDist = d; }
     }
@@ -97,7 +99,8 @@
 
   function lsHTML() {
     const files = SECTIONS.map((s) => cmdLink(s)).join(" ");
-    return `<p class="ls">${files} ${cmdLink("readme", "readme.md", " file")}</p>`;
+    const readme = readmeUnlocked() ? ` ${cmdLink("readme", "readme.md", " file")}` : "";
+    return `<p class="ls">${files}${readme}</p>`;
   }
 
   function notFoundHTML(typed, cmd) {
@@ -142,18 +145,18 @@
     } else if (cmd === "print") {
       window.open("print.html", "_blank", "noopener");
       html = `<p class="dim">Opened the printable version in a new tab. Blocked? Go to <a href="print.html">print.html</a>.</p>`;
-    } else if (hasContent(cmd)) {
+    } else if (hasContent(cmd) && (cmd !== "readme" || readmeUnlocked())) {
       html = render(CONTENT[cmd]);
       if (cmd !== "help") path = cmd === "readme" ? "~/readme.md" : `~/${cmd}`;
     } else {
       html = notFoundHTML(typed, cmd);
     }
 
-    if (cmd === "ls" || cmd === "readme") lsHintDone = true;
+    // The section that completes the set unlocks readme.md and prints the ls hint, once.
+    const wasUnlocked = readmeUnlocked();
     if (SECTIONS.includes(cmd)) seen.add(cmd);
-    if (!lsHintDone && seen.size === SECTIONS.length) {
+    if (!wasUnlocked && readmeUnlocked()) {
       html += `<p class="hint">${render(ALL_READ_HINT)}</p>`;
-      lsHintDone = true;
     }
 
     const out = document.createElement("div");

@@ -36,7 +36,7 @@ const BOOT = [
 ];
 
 // Printed once, right after the reader has opened every section in SECTIONS
-// (skipped if they already found ls or the readme on their own).
+// That's also the moment readme.md unlocks: before it, ls doesn't list it and typing it fails.
 const ALL_READ_HINT = `You've read every section in help... but not every file. psst, real terminals have an [[ls]] command.`;
 
 // The playlist from "Ninety Minutes", one entry per page in match order.
@@ -47,7 +47,6 @@ const PLAYLIST = [
   { page: "Anthem",               song: "São Paulo FC anthem", artist: "",               url: "https://www.youtube.com/watch?v=CI2Nz_3gSNI" },
   { page: "Conceding",            song: "Everybody Hurts",     artist: "R.E.M.",         url: "https://www.youtube.com/watch?v=5rOiW_xY-kc" },
   { page: "Halftime",             song: "Marvins Room",        artist: "Drake",          url: "https://www.youtube.com/watch?v=JDb3ZZD4bA0" },
-  { page: "Equalizer",            song: "[ song ]",            artist: "[ artist ]",     url: "" },
   { page: "Full Time",            song: "Não Desista Agora",   artist: "Filipe Ret",     url: "https://www.youtube.com/watch?v=h1IEZ4XR_NY" },
   { page: "Post-match Interview", song: "Mortal Man",          artist: "Kendrick Lamar", url: "https://www.youtube.com/watch?v=axwpgn3GRMs" },
 ];
@@ -193,7 +192,7 @@ quotes: `
 `,
 
 // ─────────────────────────────────────────────────────────────
-// Hidden: not listed in help. Found through ls (or the hint at the end of future).
+// Hidden: not listed in help. Unlocks after every section is read, then shows up in ls.
 readme: `
 <h2 class="title">README.md <span class="dim">· the reflection on the reflection</span></h2>
 <p>You found it. This is the reflection on the reflection.</p>
