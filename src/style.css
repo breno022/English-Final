@@ -92,6 +92,7 @@ body {
 
 .title { font-size: inherit; font-weight: 700; color: var(--amber); margin: 0; }
 .title .dim { font-weight: 400; }
+.sub { font-size: inherit; font-weight: 700; color: var(--bright); }   /* spacing comes from .out > * + * */
 
 .dim, .caption, .next, .hint { color: var(--dim); }
 .err { color: var(--red); }

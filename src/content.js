@@ -21,7 +21,7 @@
 // If you use a backtick ( ` ) inside your writing, put a backslash before it:  \`
 
 // The sections, in suggested reading order. `ls` and print.html use this list.
-const SECTIONS = ["about", "dear_data", "artist_book", "playlist", "growth", "regrets", "future", "quotes"];
+const SECTIONS = ["about", "dear_data", "artist_book", "playlist", "growth", "regrets", "future", "moments", "quotes"];
 
 // Boot screen: one line every ~0.4s. An empty string is a blank line.
 const BOOT = [
@@ -98,11 +98,12 @@ help: `
   [[growth]]      <span>September vs. December</span>
   [[regrets]]     <span>what I wish I had done differently</span>
   [[future]]      <span>what I'm taking with me</span>
+  [[moments]]     <span>the parts that weren't on the syllabus</span>
   [[quotes]]      <span>lines that stuck with me</span>
   [[clear]]       <span>clear the screen</span>
 </div>
 <p class="dim">
-  Suggested path: [[about]] → [[dear_data]] → [[artist_book]] → [[playlist]] → [[growth]] → [[regrets]] → [[future]] → [[quotes]]<br>
+  Suggested path: [[about]] → [[dear_data]] → [[artist_book]] → [[playlist]] → [[growth]] → [[regrets]] → [[future]] → [[moments]] → [[quotes]]<br>
   Tip: you can also click any blue command.
 </p>
 `,
@@ -221,6 +222,25 @@ future: `
 <p>The biggest thing I'm keeping is observing before deciding. I used to start with an answer and go find evidence for it. Now I try to look first and let the point show up from what I notice. The second is asking questions. I don't want to be one of the quiet ones in my own data anymore, even when a question feels obvious.</p>
 <p>The first place I'll use this is the co-op search. Applying for jobs is mostly writing about yourself, and the easy move is to pick a story and force everything into it. I'd rather actually look at what each company does and what I've actually done, and build from there. Interviews are the same, as the people who ask good questions are the ones who stand out, and that's the habit this class pushed me toward.</p>
 <p>My goal for next semester is simple: start earlier. My regrets section says it already. Everything this semester got done, but too much of it got done the night before. Next time I want enough room to draft, step away, and come back, because that's when the second draft gets better than the first.</p>
+<p class="next">Next: try [[moments]]</p>
+`,
+
+// ─────────────────────────────────────────────────────────────
+// <h3 class="sub"> is a bold subheading inside a section.
+moments: `
+<h2 class="title">MOMENTS <span class="dim">· the parts that weren't on the syllabus</span></h2>
+
+<h3 class="sub">COW POOP</h3>
+<p class="tight">Sanna's conversation starter was "What's your favorite niche smell?" and her answer was cow poop. Everyone laughed, and then it turned out she wasn't alone, three more of us said it too, me included. For all of us, it came with good memories attached. After that it became a running thing in class. And it made sense. Smell is weirdly tied to memory, one whiff and you're back somewhere you haven't thought about in years. A joke answer ended up being one of the most honest moments of the semester.</p>
+
+<h3 class="sub">FORGETTING MY FIRST LANGUAGE</h3>
+<p class="tight">My favorite reading this semester was Jenny Liao's "Forgetting My First Language."</p>
+<blockquote>"No one prepared me for the heartbreak of losing my first language." <span class="dim">— Jenny Liao</span></blockquote>
+<p>Liao writes about Cantonese slipping away as English takes over, and how losing the language means losing a way to really talk to her parents. I connected to it on a deeper level than any other reading. I live in English now, thousands of miles from home, and Portuguese is the language of my family and where I'm from. It's part of why I kept the Portuguese lyrics in my artist's book and translated them myself. A language isn't only words. It's who you get to be close to.</p>
+
+<h3 class="sub">ARTIFACT DAY</h3>
+<p class="tight">One class, everyone brought an artifact that meant something to them personally and explained why. I brought a soccer jersey. To anyone else it's just a shirt, but for me it's years of watching games with my dad, especially when he was away traveling for work and football was the thing we shared. Now that I live abroad, it's also how I stay connected to home. I'd never really said that out loud to a room full of people I mostly knew from 8 a.m. discussions. Hearing everyone's stories did more for the class than any discussion question. We'd been sitting in the same room at 8 a.m. for weeks, but that was the day it started to feel like a community. I was really grateful for it.</p>
+
 <p class="next">Next: try [[quotes]]</p>
 `,
 
@@ -254,12 +274,13 @@ quotes: `
 // Hidden: not listed in help. Unlocks after every section is read, then shows up in ls.
 readme: `
 <h2 class="title">README.md <span class="dim">· the reflection on the reflection</span></h2>
-<p>You found it. This is the reflection on the reflection.</p>
+<p>Well have to have read everything to be here, and for you to have read everything you must be Ellen, so here's the "metacognition" you suggested :)</p>
 <p>Why a terminal? I could have written an essay, and I've written plenty of those. But a terminal does something an essay can't: it doesn't say anything until you ask. You have to type a command to get an answer. That's Freire's banking model flipped around. Nothing here gets deposited into you. If you've made it to this file, it's because you kept asking.</p>
 <p>Splitting the reflection into commands was harder than writing one essay. An essay lets you hide the structure inside transitions. Here every section had to stand on its own, and I had to decide what counted as a section, what order to suggest, and what to hide. It felt a lot like Dear Data, where I had to decide what every mark on the card meant. Every design choice was also a choice about what mattered.</p>
 <p>While I was building it, I noticed something I hadn't planned. Every project this semester ended up being about the same few things: observing before deciding, asking questions instead of absorbing answers, and the fact that we feel the biggest things together. Dear Data, the artist's book, and this site are three different forms making the same argument. I didn't see that until I put them side by side.</p>
 <p>I also learned something about myself. My comfort zone is structure, such as systems or code, a clear frame. That's why this reflection is a terminal. But the parts I'm proudest of didn't come from the structure, they came rather from personal things, such as watching football with my dad, the silence after the 7-1, admitting I was one of the quiet ones. The frame is what got me started. The personal stuff is what made it worth reading.</p>
 <p>If I did this again, I'd start earlier. You've heard that one already.</p>
+<p>And I think that now, now I like this class, I enjoyed it. </p>
 <p class="next">Thanks for digging. Type [[help]] to see everything else.</p>
 `,
 
